@@ -18,7 +18,7 @@ Vervolgens ben ik begonnen met het opschonen van de data.
 https://stackoverflow.com/questions/5963182/how-to-remove-spaces-from-a-string-using-javascript
 https://www.npmjs.com/package/rgb-hex
 
-`let kleurOgen = require('../kleurOgen.json');
+``let kleurOgen = require('../kleurOgen.json');
 const rgbHex = require('rgb-hex');
 
 let kleurOgenArray = [];
@@ -36,6 +36,6 @@ kleurOgen.forEach(kleur => {
     kleurOgenArray.push(nieuweKleur)
 })
 
-console.log(kleurOgenArray)`
+console.log(kleurOgenArray)``
 
 In de huidige code verwijder ik nu de spaties die leerlingen perongeluk bij de hashes gezet hebben, en alle rgb kleuren (gefilterd op komma's, omdat een rgb format meestal bestaat uit '(xx, xx, xx,)') worden omgezet naar hex codes doormiddel van een npm pakket.
