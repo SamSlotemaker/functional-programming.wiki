@@ -17,3 +17,9 @@ Kentekendata -
 *   Grootte
 *   etc. 
 
+Wat lijken mij interessante inzichten?
+
+Welke steden hebben de minste parkeergelegenheid per inwoner/per geregistreerde auto?
+Waar is parkeren het duurst? Waar stijgt de prijs het snelst?
+Welke plekken in Nederland kun je met grote auto's het best vermijden?
+
