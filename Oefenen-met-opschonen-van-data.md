@@ -44,3 +44,61 @@ In de huidige code verwijder ik nu de spaties die leerlingen perongeluk bij de h
 
 Voordat ik overige problemen aanpak wil ik kijken of ik de huidige code korter kan schrijven.
 Allereerst kan het eerste if statement weg, omdat de replace op elke entry uitgevoerd kan worden. Er gebeurt simpel niets wanneer deze geen spatie bevat. Bij de rgbHex is de if wel nodig, omdat deze functie zou crashen op overige entries. 
+
+```
+let kleurOgen = require('../kleurOgen.json');
+const rgbHex = require('rgb-hex');
+
+//nieuwe array om originele array bewaard te houden
+let kleurOgenArray = [];
+kleurOgen.forEach((kleur, index) => {
+    let nieuweKleur = kleur.KleurOgen
+
+    //verwijder spaties
+    nieuweKleur = nieuweKleur.replace(/\s/g, '')
+
+    //maak een hex van rgb kleuren (gefilterd op de komma in rgb)
+    if (nieuweKleur.includes(',')) {
+        nieuweKleur = `#${rgbHex(nieuweKleur)}`
+    }
+
+    nieuweKleur = nieuweKleur.toLowerCase();
+
+    //kleurnamen naar hexcode
+    if (nameToHex(nieuweKleur)) {
+        nieuweKleur = nameToHex(nieuweKleur)
+    }
+
+    //voeg hash toe wanneer deze ontbreekt (ALTIJD LAATSTE FUNCTIE)
+    if (nieuweKleur[0] != '#') {
+        nieuweKleur = '#' + nieuweKleur
+    }
+
+    kleurOgenArray.push({
+        'student': index,
+        'kleurOgen': nieuweKleur
+    })
+
+})
+
+
+
+console.log(kleurOgenArray)
+
+//check op kleurnamen en return bijhorende CSS hex
+function nameToHex(name) {
+    if (name == "blauw") {
+        return "#0000FF"
+    } else if (name == 'groen') {
+        return "#008000"
+    } else if (name == 'bruin') {
+        return "#A52A2A"
+    } else if (name == 'lichtblauw') {
+        return "#ADD8E6"
+    }
+    return false;
+}
+```
+
+Alle kleuren zijn nu bruikbaar.
+Een volgende stap is nu om de code bruikbaar te maken voor andere kleurkolommen. Ik ga dit denk ik doen door een functie te maken van de foreach loop, die ik uitvoer op de array, waarbij de array meegegeven wordt als parameter. 
