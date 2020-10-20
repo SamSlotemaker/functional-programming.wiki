@@ -41,3 +41,6 @@ console.log(kleurOgenArray)
 
 
 In de huidige code verwijder ik nu de spaties die leerlingen perongeluk bij de hashes gezet hebben, en alle rgb kleuren (gefilterd op komma's, omdat een rgb format meestal bestaat uit '(xx, xx, xx,)') worden omgezet naar hex codes doormiddel van een npm pakket.
+
+Voordat ik overige problemen aanpak wil ik kijken of ik de huidige code korter kan schrijven.
+Allereerst kan het eerste if statement weg, omdat de replace op elke entry uitgevoerd kan worden. Er gebeurt simpel niets wanneer deze geen spatie bevat. Bij de rgbHex is de if wel nodig, omdat deze functie zou crashen op overige entries. 
