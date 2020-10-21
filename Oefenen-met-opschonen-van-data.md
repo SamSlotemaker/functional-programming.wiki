@@ -173,4 +173,5 @@ function nameToHex(name) {
 }
 ```
 
-nog steeds niet helemaal tevreden, omdat je de else if nog steeds handmatig moet aanvullen voor andere arrays bij meerdere .json's 
+nog steeds niet helemaal tevreden, omdat je de else if nog steeds handmatig moet aanvullen voor andere arrays bij meerdere .json's.
+Ik ga problemen dit op te lossen, en daarnaast van de functie een return functie te maken, zodat deze een gevulde array returned ipv een array aanpast buiten de functie. 
