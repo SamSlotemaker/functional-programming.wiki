@@ -18,7 +18,8 @@ Vervolgens ben ik begonnen met het opschonen van de data.
 https://stackoverflow.com/questions/5963182/how-to-remove-spaces-from-a-string-using-javascript
 https://www.npmjs.com/package/rgb-hex
 
-```let kleurOgen = require('../kleurOgen.json');
+```js
+let kleurOgen = require('../kleurOgen.json');
 const rgbHex = require('rgb-hex');
 
 let kleurOgenArray = [];
@@ -45,7 +46,7 @@ In de huidige code verwijder ik nu de spaties die leerlingen perongeluk bij de h
 Voordat ik overige problemen aanpak wil ik kijken of ik de huidige code korter kan schrijven.
 Allereerst kan het eerste if statement weg, omdat de replace op elke entry uitgevoerd kan worden. Er gebeurt simpel niets wanneer deze geen spatie bevat. Bij de rgbHex is de if wel nodig, omdat deze functie zou crashen op overige entries. 
 
-```
+```js
 let kleurOgen = require('../kleurOgen.json');
 const rgbHex = require('rgb-hex');
 
