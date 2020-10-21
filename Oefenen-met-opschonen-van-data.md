@@ -15,6 +15,8 @@ Waarbij alle kleuren gereturned worden die een hash bevatten.
 
 Vervolgens ben ik begonnen met het opschonen van de data. 
 
+## opschonen data
+
 https://stackoverflow.com/questions/5963182/how-to-remove-spaces-from-a-string-using-javascript
 https://www.npmjs.com/package/rgb-hex
 
@@ -46,6 +48,7 @@ In de huidige code verwijder ik nu de spaties die leerlingen perongeluk bij de h
 Voordat ik overige problemen aanpak wil ik kijken of ik de huidige code korter kan schrijven.
 Allereerst kan het eerste if statement weg, omdat de replace op elke entry uitgevoerd kan worden. Er gebeurt simpel niets wanneer deze geen spatie bevat. Bij de rgbHex is de if wel nodig, omdat deze functie zou crashen op overige entries. 
 
+### code ingekort
 ```js
 let kleurOgen = require('../kleurOgen.json');
 const rgbHex = require('rgb-hex');
@@ -104,6 +107,7 @@ function nameToHex(name) {
 Alle kleuren zijn nu bruikbaar.
 Een volgende stap is nu om de code bruikbaar te maken voor andere kleurkolommen. Ik ga dit denk ik doen door een functie te maken van de foreach loop, die ik uitvoer op de array, waarbij de array meegegeven wordt als parameter.
 
+### functie met parameter
 ```js
 let kleurOgen = require('../kleurOgen.json')
 let favorieteKleuren = require('../favorieteKleuren.json')
@@ -177,6 +181,8 @@ nog steeds niet helemaal tevreden, omdat je de else if nog steeds handmatig moet
 Ik ga problemen dit op te lossen, en daarnaast van de functie een return functie te maken, zodat deze een gevulde array returned ipv een array aanpast buiten de functie. 
 
 Hier heb ik bovenstaand probleem opgelost met het gebruik van een return en heb ik nog een stukje code als losstaande functie geschreven.
+
+### functie zonder bijwerkingen
 
 ```js
 let kleurOgen = require('../kleurOgen.json')
@@ -264,3 +270,5 @@ function addHash(kleur) {
     return kleur;
 }
 ```
+
+Volgende stap is nu om de code leesbaarder te maken door van de 'else if' statements af te komen, na een vraag aan Robert hoe dit netter kan kwam hij met een object waar de color codes en namen in staan, en  deze vervolgens te checken in een loop. Het object kan ik ook importeren vanuit een ander bestand, zodat het kleurOgen.js bestand schoon blijft. 
