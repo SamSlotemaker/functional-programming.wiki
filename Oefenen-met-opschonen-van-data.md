@@ -104,7 +104,7 @@ function nameToHex(name) {
 Alle kleuren zijn nu bruikbaar.
 Een volgende stap is nu om de code bruikbaar te maken voor andere kleurkolommen. Ik ga dit denk ik doen door een functie te maken van de foreach loop, die ik uitvoer op de array, waarbij de array meegegeven wordt als parameter.
 
-```
+```js
 let kleurOgen = require('../kleurOgen.json')
 let favorieteKleuren = require('../favorieteKleuren.json')
 const rgbHex = require('rgb-hex')
