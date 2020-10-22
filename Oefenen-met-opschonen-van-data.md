@@ -357,3 +357,17 @@ Op stackoverflow heb ik regex gevonden die kan checken of de characters van een 
 https://stackoverflow.com/questions/8027423/how-to-check-if-a-string-is-a-valid-hex-color-representation/8027444
 https://www.w3schools.com/jsref/jsref_regexp_test.asp
 `/^#[0-9A-F]{6}$/i.test('#AABBCC') // true`
+
+```js 
+
+ if (validateHex(nieuweKleur)) {
+            kleurenArray.push({
+                'student': index,
+                'kleurOgen': nieuweKleur
+            })
+        }
+
+function validateHex(kleur) {
+    return /^#[0-9A-F]{6}$/i.test(kleur)
+}
+```
