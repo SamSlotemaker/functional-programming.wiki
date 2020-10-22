@@ -272,3 +272,88 @@ function addHash(kleur) {
 ```
 
 Volgende stap is nu om de code leesbaarder te maken door van de 'else if' statements af te komen, na een vraag aan Robert hoe dit netter kan kwam hij met een object waar de color codes en namen in staan, en  deze vervolgens te checken in een loop. Het object kan ik ook importeren vanuit een ander bestand, zodat het kleurOgen.js bestand schoon blijft. 
+
+## Vervangen 'else if' statement
+```js
+const kleurOgen = require('../kleurOgen.json')
+const favorieteKleuren = require('../favorieteKleuren.json')
+const kleurCodes = require('./colorCodes.js')
+const rgbHex = require('rgb-hex')
+
+
+const kleurOgenArray = cleanColorData(kleurOgen, "KleurOgen")
+console.log("kleur ogen: \n", kleurOgenArray)
+
+const favorieteKleurArray = cleanColorData(favorieteKleuren, "Lievelingskleur")
+console.log("favoriete kleuren: \n", favorieteKleurArray)
+
+//functie declaraties
+function cleanColorData(array, objectNaam) {
+    let kleurenArray = [];
+
+    //loop door elk object in de array
+    array.forEach((kleur, index) => {
+        let nieuweKleur = kleur[objectNaam]
+
+        //verwijder ongewenste tekens
+        nieuweKleur = nieuweKleur
+            .toLowerCase()
+            .replace(/\s/g, '')
+            .replace(".", "")
+            .replace("/", "")
+
+        //maak een hex van rgb kleuren (gefilterd op de komma in rgb)
+        if (nieuweKleur.includes(',')) {
+            nieuweKleur = `#${rgbHex(nieuweKleur)}`
+        }
+        //kleurnamen naar hexcode
+        if (nameToHex(nieuweKleur)) {
+            nieuweKleur = nameToHex(nieuweKleur)
+        }
+
+        nieuweKleur = addHash(nieuweKleur)
+
+        //maak wit en zwart voor alle rijen gelijk
+        if (nieuweKleur === '#fff') {
+            nieuweKleur = '#ffffff'
+        } else if (nieuweKleur === '#000') {
+            nieuweKleur = '#000000'
+        }
+
+        kleurenArray.push({
+            'student': index,
+            'kleurOgen': nieuweKleur
+        })
+    })
+    return kleurenArray;
+}
+
+//check op kleurnamen en return bijhorende CSS hex
+function nameToHex(name) {
+    for (kleur of kleurCodes) {
+        if (name == kleur.naam) {
+            return kleur.kleurCode
+        }
+    }
+    return false;
+}
+
+//voeg hash toe wanneer deze ontbreekt
+function addHash(kleur) {
+    if (kleur[0] != '#') {
+        kleur = '#' + kleur
+
+        if (kleur === '#') {
+            kleur = null
+        }
+    }
+    return kleur;
+}
+```
+
+Ook wil ik nog een test toevoegen of de kleur daadwerkelijk een valide kleur is. 
+
+Op stackoverflow heb ik regex gevonden die kan checken of de characters van een String die van een hex color matchen, doormidden van de test() method.
+https://stackoverflow.com/questions/8027423/how-to-check-if-a-string-is-a-valid-hex-color-representation/8027444
+https://www.w3schools.com/jsref/jsref_regexp_test.asp
+`/^#[0-9A-F]{6}$/i.test('#AABBCC') // true`
