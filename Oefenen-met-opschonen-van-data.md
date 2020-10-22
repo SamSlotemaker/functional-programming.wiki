@@ -372,3 +372,5 @@ function validateHex(kleur) {
     return /^#[0-9A-F]{6}$/i.test(kleur)
 }
 ```
+
+Vervolgens wilde ik het stukje code dat 3 charachter codes naar 6 om zet, uitbreidbaar maken, in dit geval is het enkel zwart en wit.
