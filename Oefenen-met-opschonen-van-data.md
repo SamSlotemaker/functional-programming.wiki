@@ -687,4 +687,5 @@ function addToDoc(array, kolomnaam) {
 }
 ```
 
+Nu nog maar even een functie maken van het sorteren van de array, voor de overzichtelijkheid
   
