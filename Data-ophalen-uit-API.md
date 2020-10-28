@@ -71,5 +71,93 @@ function filterArray(array, column) {
 ```
 
 ## Pormises
-Om promises beter te begrijpen heb ik de volgende video gekeken van WebDevSimplified: https://www.youtube.com/watch?v=DHvZLI7Db8E
+Om promises beter te begrijpen heb ik de volgende video gekeken van WebDevSimplified: Geraadpleegd op 28 oktober, van https://www.youtube.com/watch?v=DHvZLI7Db8E
 Hij legt hier uit hoe je Promises maakt, gebruikt met .then, .then. .all en .race, en hoe je callback functies ombouwd naar promises. Een zeer handige video voor iedereen die Promises nog niet zo goed begrijpt. 
+
+## Data ophalen die ik wil gebruiken
+
+Ik haal hier de data op uit de twee tabellen die ik wil gaan gebruiken en heb om te checken of mijn vorige code herbruikbaar was deze ook enigszins gefiltered en een beetje gesorteerd. Iets waar ik tegenaanliep was dat mijn request op de api maar 1000 items terugaf in de array. Jesse gaf mij de syntax en documentatie om de limiet aan te passen op een request (standaard 1000): $limit=x, waarin x het aantal items is. 
+Geraadpleegd op 28 oktober, van https://dev.socrata.com/docs/paging.html
+
+```js 
+const geoVerkoopPuntenURL = 'https://opendata.rdw.nl/resource/cgqw-pfbp.json?$limit=10000'
+const tariefdeelURL = 'https://opendata.rdw.nl/resource/534e-5vdg.json?$limit=10000'
+const columnLocation = 'location'
+const columnStepSizeFarePart = 'stepsizefarepart'
+const columnAmountFarePart = 'amountfarepart'
+
+//fetch geodata from selling points
+getData(geoVerkoopPuntenURL)
+    .then(response => response.json())
+    .then(data => {
+        const sellingPointLocatoins = filterArray(data, columnLocation)
+    })
+    .catch(error => {
+        console.log('ooops:', error)
+    })
+
+//fetch tariefdeel API
+getData(tariefdeelURL)
+    .then(response => response.json())
+    .then(data => {
+        //filter arrays on columns
+        const amountPerStep = filterArray(data, columnAmountFarePart)
+        const stepSizeInMinutes = filterArray(data, columnStepSizeFarePart)
+        //calculate price per hour for sellingpoints
+        const pricePerHour = calculatePricePerHour(amountPerStep, stepSizeInMinutes)
+        //sort from large to small
+        const sortedPricePerHour = sortArrayLargeToSmall(pricePerHour)
+        console.log(pricePerHour)
+        console.log(sortedPricePerHour)
+
+    })
+    .catch(error => {
+        console.log('ooops', error)
+
+    })
+
+console.log(pricePerHour)
+
+//returns price per hour, given is a price per step, and time in minutes for the step
+function calculatePricePerHour(stepSize, stepSizeInMinutes) {
+    const pricePerHour = [];
+    stepSizeInMinutes.forEach((step, index) => {
+        pricePerHour.push(stepSize[index] / step * 60)
+    })
+    return pricePerHour
+}
+
+//returns sorted array from small to large numbers
+function sortArraySmallToLarge(array) {
+    //copy arrays to remove reference to original array
+    let newArray = copyArray(array)
+    return newArray.sort((a, b) => {
+        return a - b
+    })
+}
+
+//returns sorted array from large to small numbers
+function sortArrayLargeToSmall(array) {
+    let newArray = copyArray(array)
+    return newArray.sort((a, b) => {
+        return b - a
+    })
+}
+
+//returns copy from given array
+function copyArray(array) {
+    let newArray = [...array]
+    return newArray
+}
+
+//returns promise with data from given url
+function getData(url) {
+    return fetch(url)
+}
+
+//returns filtered array on given column
+function filterArray(array, column) {
+    return array.map(arrayItem => arrayItem[column])
+}
+```
+
