@@ -21,5 +21,8 @@ Heeft hoeveelheid parkeergelegenheid invloed op de prijs van het parkeren?
 
 Wat is de prijsverhouding van parkeergarages ten opzichten van losse parkeerplekken?
 
+Waar kun je het makkelijkst een kaartje kopen?
+ - Waar komen er per jaar de meeste nieuwe verkooppunten bij?
+ - Heeft deze groei te maken met de parkeerprijs? (oftewel, brengen gemeentes met hogere kostes vaker vernieuwing?) 
 
-
+https://opendata.rdw.nl/Parkeren/Open-Data-Parkeren-GEO-VERKOOPPUNT/cgqw-pfbp/data
