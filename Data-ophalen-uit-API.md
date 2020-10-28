@@ -161,3 +161,28 @@ function filterArray(array, column) {
 }
 ```
 
+## Promise.all
+Ik wil eigenlijk beide tabellen met elkaar kunnen combineren. Omdat de code asynchroon is en met promises werkt heb ik een manier nodig om deze samen te voegen. Ik doe dit momenteel met 2 verschillende get data functies, de getData() returned een Promise, waar ik op doorwerk met .then wanneer deze geresolved is. Alleen staan deze 2 momenteel los van elkaar, en heb ik een manier nodig om deze samen te voegen. Ik ga dit proberen te doen met Promise.all(), hiermee kan ik wachten tot beide promises geresolved zijn en daarop door werken.
+Geraadpleegd op 28 oktober, van https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all
+
+Ik heb dit geprobeerd te doen, maar ik kreeg het niet helemaal voor elkaar om een response te returnen met beide arrays, ik kreeg het enkel voor elkaar om te kiezen doormiddel van 1 return op bijvoorbeeld response[0]
+
+```js 
+
+Promise.all([verkoopPunten, tariefDeel]).then(response => {
+    return response[0].json()
+}).then(data => {
+    console.log(data)
+})
+```
+
+via medium.com heb ik een artikel gevonden die dit voor mij op wist te lossen, 
+```js
+Promise.all([verkoopPunten, tariefDeel]).then(res => {
+    const responses = res.map(response => response.json())
+    return Promise.all(responses)
+}).then(data => {
+    console.log(data)
+})
+```
+Geraadpleegd op 28 oktober 2020, van https://medium.com/jeremy-gottfrieds-tech-blog/promise-all-a-helpful-tool-for-async-js-6cf8bf6ed2b7
