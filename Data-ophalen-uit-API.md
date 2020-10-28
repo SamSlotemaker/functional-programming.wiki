@@ -70,3 +70,6 @@ function filterArray(array, column) {
 }
 ```
 
+## Pormises
+Om promises beter te begrijpen heb ik de volgende video gekeken van WebDevSimplified: https://www.youtube.com/watch?v=DHvZLI7Db8E
+Hij legt hier uit hoe je Promises maakt, gebruikt met .then, .then. .all en .race, en hoe je callback functies ombouwd naar promises. Een zeer handige video voor iedereen die Promises nog niet zo goed begrijpt. 
