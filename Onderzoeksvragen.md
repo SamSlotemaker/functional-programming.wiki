@@ -26,3 +26,17 @@ Waar kun je het makkelijkst een kaartje kopen?
  - Heeft deze groei te maken met de parkeerprijs? (oftewel, brengen gemeentes met hogere kostes vaker vernieuwing?) 
 
 https://opendata.rdw.nl/Parkeren/Open-Data-Parkeren-GEO-VERKOOPPUNT/cgqw-pfbp/data
+https://opendata.rdw.nl/Parkeren/Open-Data-Parkeren-TARIEFDEEL/534e-5vdg/data
+
+Tarief variabelen die te gebruiken zijn: 
+
+### Tariefdeel tabel:
+* AmountFarePart
+* StepSizeFarePart
+
+### Verkooppunten tabel
+* start selling point
+* Location
+* selling point description
+
+De kolom waarmee ik beide tabel kan linken is in dit geval areaManagerId
