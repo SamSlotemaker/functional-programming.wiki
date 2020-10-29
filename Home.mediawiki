@@ -2,4 +2,4 @@ Welkom bij mijn functional programming Wiki.
 
 In deze wiki beschrijf ik mijn process en denkwijze naarmate het project vordert. 
 
-[Debrief](https://github.com/SamSlotemaker/functional-programming/wiki/1.-Debrief)
+[I'm an inline-style link](https://www.google.com)
