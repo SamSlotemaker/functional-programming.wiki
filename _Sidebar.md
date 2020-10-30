@@ -8,7 +8,7 @@
 *[Bedenken onderzoeksvragen](https://github.com/SamSlotemaker/functional-programming/wiki/4.-Onderzoeksvragen)
 *[Concept](https://github.com/SamSlotemaker/functional-programming/wiki/4.1-Concept)
 
-## 🚶 [Code proces en problemen]
+## 🚶 Code proces en problemen
 * [Oefenen met opschonen data](https://github.com/SamSlotemaker/functional-programming/wiki/3.-Oefenen-met-opschonen-van-data)
 * [Data ophalen uit API](https://github.com/SamSlotemaker/functional-programming/wiki/5.-Data-ophalen-uit-API)
 * [Items in array tellen](https://github.com/SamSlotemaker/functional-programming/wiki/5.3.-Alle-items-in-een-array-tellen)
